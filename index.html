@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Home Automation Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-home"></i> Smart Home</h2>
+      <div class="homeowner-info">
+        <i class="fas fa-user"></i>
+        <span class="homeowner-name" id="homeowner-name" onclick="editHomeownerName()">Home Owner</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li class="active" onclick="showSection('dashboard')">
+          <i class="fas fa-th-large"></i> Dashboard
+        </li>
+        <li onclick="showSection('plant-watering')">
+          <i class="fas fa-seedling"></i> Plant Watering
+        </li>
+        <li onclick="showSection('energy')">
+          <i class="fas fa-bolt"></i> Energy Conservation
+        </li>
+        <li onclick="showSection('temperature')">
+          <i class="fas fa-thermometer-half"></i> Temperature Control
+        </li>
+        <li onclick="showSection('settings')">
+          <i class="fas fa-cog"></i> Settings
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-grid">
+    Dashboard Overview//My US
+    <section id="dashboard" class="content-section active">
+      <div class="page-header">
+        <div>
+          <h1><i class="fas fa-th-large"></i> Dashboard Overview</h1>
+          <p class="welcome-message">Welcome back, <span id="dashboard-homeowner-name">Home Owner</span>!</p>
+        </div>
+        <div class="status-indicator">
+          <span class="status-dot active"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon plant">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Plant Watering</h3>
+            <p class="stat-value" id="plant-status">Active</p>
+            <p class="stat-label">Soil Moisture: <span id="dashboard-moisture">--</span>%</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon energy">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Energy Usage</h3>
+            <p class="stat-value" id="energy-usage">--</p>
+            <p class="stat-label">Today's Consumption</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon temp">
+            <i class="fas fa-thermometer-half"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Temperature</h3>
+            <p class="stat-value" id="dashboard-temp">--</p>
+            <p class="stat-label">Current Room Temp</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon devices">
+            <i class="fas fa-plug"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Active Devices</h3>
+            <p class="stat-value" id="active-devices">--</p>
+            <p class="stat-label">Currently Running</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+          <button class="action-btn" onclick="showSection('plant-watering')">
+            <i class="fas fa-seedling"></i> Manage Plants
+          </button>
+          <button class="action-btn" onclick="showSection('energy')">
+            <i class="fas fa-bolt"></i> Energy Settings
+          </button>
+          <button class="action-btn" onclick="showSection('temperature')">
+            <i class="fas fa-thermometer-half"></i> Climate Control
+          </button>
+        </div>
+      </div>
+    </section>
+
+    Plant Watering System
+    <section id="plant-watering" class="content-section">
+      <div class="page-header">
+        <h1><i class="fas fa-seedling"></i> Plant Watering System</h1>
+      </div>
+
+      <div class="control-grid">
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-tint"></i> Soil Moisture</h3>
+            <span class="status-badge" id="moisture-status">Normal</span>
+          </div>
+          <div class="gauge-container">
+            <div class="gauge">
+              <div class="gauge-fill" id="moisture-gauge" style="width: 45%"></div>
+            </div>
+            <div class="gauge-value">
+              <span id="moisture-value">45</span>%
+            </div>
+          </div>
+          <div class="card-footer">
+            <small>Last updated: <span id="moisture-time">--</span></small>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-water"></i> Water Tank Level</h3>
+            <span class="status-badge" id="water-level-status">Good</span>
+          </div>
+          <div class="gauge-container">
+            <div class="gauge">
+              <div class="gauge-fill water" id="water-gauge" style="width: 75%"></div>
+            </div>
+            <div class="gauge-value">
+              <span id="water-value">75</span>%
+            </div>
+          </div>
+          <div class="card-footer">
+            <small>Capacity: 50L</small>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-cog"></i> Pump Control</h3>
+            <span class="status-badge" id="pump-status">Off</span>
+          </div>
+          <div class="control-content">
+            <div class="switch-container">
+              <label class="switch">
+                <input type="checkbox" id="pump-toggle" onchange="togglePump()">
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label">Manual Override</span>
+            </div>
+            <button class="btn btn-primary" onclick="waterNow()">
+              <i class="fas fa-play"></i> Water Now
+            </button>
+            <div class="info-row">
+              <span>Auto Mode:</span>
+              <span id="auto-mode-status">Enabled</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-clock"></i> Schedule</h3>
+          </div>
+          <div class="control-content">
+            <div class="schedule-item">
+              <div class="schedule-time">08:00 AM</div>
+              <div class="schedule-duration">15 min</div>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">06:00 PM</div>
+              <div class="schedule-duration">15 min</div>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <button class="btn btn-secondary">
+              <i class="fas fa-plus"></i> Add Schedule
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Energy Conservation -->
+    <section id="energy" class="content-section">
+      <div class="page-header">
+        <h1><i class="fas fa-bolt"></i> Energy Conservation</h1>
+      </div>
+
+      <div class="control-grid">
+        <div class="control-card large">
+          <div class="card-header">
+            <h3><i class="fas fa-chart-line"></i> Power Consumption</h3>
+            <select class="time-selector" id="energy-timeframe">
+              <option>Today</option>
+              <option>This Week</option>
+              <option>This Month</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              <div class="chart-bar" style="height: 30%"></div>
+              <div class="chart-bar" style="height: 45%"></div>
+              <div class="chart-bar" style="height: 60%"></div>
+              <div class="chart-bar" style="height: 35%"></div>
+              <div class="chart-bar" style="height: 50%"></div>
+              <div class="chart-bar" style="height: 40%"></div>
+              <div class="chart-bar" style="height: 55%"></div>
+              <div class="chart-bar" style="height: 45%"></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="energy-stats">
+              <div>
+                <span class="stat-label">Current:</span>
+                <span class="stat-value" id="current-power">2.4 kW</span>
+              </div>
+              <div>
+                <span class="stat-label">Today:</span>
+                <span class="stat-value" id="today-energy">18.5 kWh</span>
+              </div>
+              <div>
+                <span class="stat-label">Savings:</span>
+                <span class="stat-value savings">15%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-lightbulb"></i> Lighting</h3>
+          </div>
+          <div class="device-list">
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-lightbulb"></i>
+                <span>Living Room</span>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="light-1" checked onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-lightbulb"></i>
+                <span>Kitchen</span>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="light-2" checked onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-lightbulb"></i>
+                <span>Bedroom</span>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="light-3" onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-lightbulb"></i>
+                <span>Outdoor</span>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="light-4" onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-plug"></i> Appliances</h3>
+          </div>
+          <div class="device-list">
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-tv"></i>
+                <span>TV</span>
+                <small>120W</small>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="appliance-1" checked onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-laptop"></i>
+                <span>Computer</span>
+                <small>80W</small>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="appliance-2" checked onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-fan"></i>
+                <span>Fan</span>
+                <small>60W</small>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="appliance-3" onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-utensils"></i>
+                <span>Microwave</span>
+                <small>800W</small>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" id="appliance-4" onchange="updateEnergy()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-magic"></i> Auto Optimization</h3>
+          </div>
+          <div class="control-content">
+            <div class="switch-container">
+              <label class="switch">
+                <input type="checkbox" id="auto-optimize" checked>
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label">Smart Energy Mode</span>
+            </div>
+            <div class="info-row">
+              <span>Status:</span>
+              <span class="status-active">Active</span>
+            </div>
+            <div class="info-row">
+              <span>Estimated Savings:</span>
+              <span class="savings">Rs 450 /month</span>
+            </div>
+            <button class="btn btn-secondary">
+              <i class="fas fa-cog"></i> Configure Rules
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    Temperature Control
+    <section id="temperature" class="content-section">
+      <div class="page-header">
+        <h1><i class="fas fa-thermometer-half"></i> Temperature Control</h1>
+      </div>
+
+      <div class="control-grid">
+        <div class="control-card large">
+          <div class="card-header">
+            <h3><i class="fas fa-home"></i> Current Temperature</h3>
+            <span class="status-badge" id="temp-status">Comfortable</span>
+          </div>
+          <div class="temp-display">
+            <div class="temp-value" id="current-temp">72</div>
+            <div class="temp-unit">°F</div>
+          </div>
+          <div class="temp-details">
+            <div class="temp-item">
+              <i class="fas fa-thermometer-half"></i>
+              <span>Indoor: <strong id="indoor-temp">72°F</strong></span>
+            </div>
+            <div class="temp-item">
+              <i class="fas fa-sun"></i>
+              <span>Outdoor: <strong id="outdoor-temp">68°F</strong></span>
+            </div>
+            <div class="temp-item">
+              <i class="fas fa-tint"></i>
+              <span>Humidity: <strong id="humidity">45%</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-sliders-h"></i> HVAC Control</h3>
+          </div>
+          <div class="control-content">
+            <div class="mode-selector">
+              <button class="mode-btn active" onclick="setMode('cool')">
+                <i class="fas fa-snowflake"></i> Cool
+              </button>
+              <button class="mode-btn" onclick="setMode('heat')">
+                <i class="fas fa-fire"></i> Heat
+              </button>
+              <button class="mode-btn" onclick="setMode('auto')">
+                <i class="fas fa-sync"></i> Auto
+              </button>
+            </div>
+            <div class="temp-control">
+              <label>Target Temperature</label>
+              <div class="temp-slider-container">
+                <input type="range" id="temp-slider" min="60" max="80" value="72" 
+                       oninput="updateTargetTemp(this.value)">
+                <div class="temp-slider-value" id="target-temp">72°F</div>
+              </div>
+            </div>
+            <div class="switch-container">
+              <label class="switch">
+                <input type="checkbox" id="hvac-toggle" checked onchange="toggleHVAC()">
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label">HVAC System</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-fan"></i> Fan Control</h3>
+          </div>
+          <div class="control-content">
+            <div class="fan-speed">
+              <label>Fan Speed</label>
+              <div class="speed-selector">
+                <button class="speed-btn" onclick="setFanSpeed(0)">Off</button>
+                <button class="speed-btn active" onclick="setFanSpeed(1)">Low</button>
+                <button class="speed-btn" onclick="setFanSpeed(2)">Med</button>
+                <button class="speed-btn" onclick="setFanSpeed(3)">High</button>
+              </div>
+            </div>
+            <div class="info-row">
+              <span>Current Speed:</span>
+              <span id="fan-speed-display">Low</span>
+            </div>
+            <div class="switch-container">
+              <label class="switch">
+                <input type="checkbox" id="auto-fan" checked>
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label">Auto Mode</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-calendar-alt"></i> Schedule</h3>
+          </div>
+          <div class="control-content">
+            <div class="schedule-item">
+              <div class="schedule-time">06:00 AM</div>
+              <div class="schedule-temp">72°F</div>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">10:00 PM</div>
+              <div class="schedule-temp">68°F</div>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <button class="btn btn-secondary">
+              <i class="fas fa-plus"></i> Add Schedule
+            </button>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-door-open"></i> Room Zones</h3>
+          </div>
+          <div class="device-list">
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-home"></i>
+                <span>Living Room</span>
+                <small>72°F</small>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-bed"></i>
+                <span>Bedroom</span>
+                <small>70°F</small>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="device-item">
+              <div class="device-info">
+                <i class="fas fa-utensils"></i>
+                <span>Kitchen</span>
+                <small>74°F</small>
+              </div>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    Settings
+    <section id="settings" class="content-section">
+      <div class="page-header">
+        <h1><i class="fas fa-cog"></i> Settings</h1>
+      </div>
+
+      <div class="settings-grid">
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+          </div>
+          <div class="settings-list">
+            <div class="setting-item">
+              <span>Email Alerts</span>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <span>Push Notifications</span>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <span>Low Water Alert</span>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-shield-alt"></i> Security</h3>
+          </div>
+          <div class="settings-list">
+            <div class="setting-item">
+              <span>Two-Factor Auth</span>
+              <label class="switch-small">
+                <input type="checkbox">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <span>Auto Lock</span>
+              <label class="switch-small">
+                <input type="checkbox" checked>
+                <span class="slider-small"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-moon"></i> Appearance</h3>
+          </div>
+          <div class="settings-list">
+            <div class="setting-item">
+              <span>Dark Mode</span>
+              <label class="switch-small">
+                <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <span>Auto Theme</span>
+              <label class="switch-small">
+                <input type="checkbox" id="auto-theme-toggle" onchange="toggleAutoTheme()">
+                <span class="slider-small"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="card-header">
+            <h3><i class="fas fa-user"></i> Profile</h3>
+          </div>
+          <div class="control-content">
+            <div class="profile-setting">
+              <label for="homeowner-name-input">Homeowner Name</label>
+              <div class="name-input-container">
+                <input type="text" id="homeowner-name-input" class="name-input" 
+                       placeholder="Enter your name" value="Home Owner"
+                       onchange="updateHomeownerName()" onkeypress="handleNameKeyPress(event)">
+                <button class="btn-icon" onclick="updateHomeownerName()" title="Save">
+                  <i class="fas fa-check"></i>
+                </button>
+              </div>
+              <small>This name will appear in the sidebar and dashboard</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
